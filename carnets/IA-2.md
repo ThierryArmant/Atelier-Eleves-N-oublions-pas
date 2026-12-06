@@ -1,6 +1,6 @@
 # Carnet de création · Groupe IA 2
 
-Ce carnet raconte la construction de votre partie de l’atelier. Ajoutez une entrée à chaque séance et conservez les entrées précédentes pour que le professeur puisse suivre votre progression.
+Ce carnet raconte la construction de votre partie de l’atelier. Le professeur peut compléter ce carnet à partir des récapitulatifs automatiques. Si votre IA prépare une note utile pour le film, vous pouvez l’ajouter ici.
 
 ## Au départ
 
@@ -8,9 +8,9 @@ Ce carnet raconte la construction de votre partie de l’atelier. Ajoutez une en
 - Ce que vous voulez faire comprendre au visiteur
 - Première capture de l’atelier avant vos modifications, à conserver dans le Drive de classe
 
-## Après chaque séance
+## Pour une étape à retenir
 
-Copiez ce modèle à la fin du carnet et complétez-le avec l’aide de votre IA.
+Modèle facultatif pour une étape que vous souhaitez montrer dans le film.
 
 ### Séance du AAAA-MM-JJ
 

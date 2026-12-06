@@ -1,0 +1,51 @@
+name: Récapitulatif de l’atelier
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recapitulatif:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lire l’historique
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Produire le récapitulatif
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True, errors="replace").strip()
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          head = os.environ["GITHUB_SHA"]
+          before = event.get("before", "")
+          commits = git("rev-list", "--reverse", f"{before}..{head}").splitlines() if before.strip("0") else [head]
+          origin = os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"]
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("# Récapitulatif de l’atelier\n\n")
+              for commit in commits:
+                  title = git("show", "-s", "--format=%s", commit)
+                  date = git("show", "-s", "--format=%cs", commit)
+                  changes = git("diff-tree", "--root", "--first-parent", "-m", "--no-commit-id", "--numstat", "-r", commit)
+                  summary.write(f"## {date} · [`{commit[:7]}`]({origin}/commit/{commit})\n\n")
+                  summary.write(f"    {title}\n\n")
+                  if changes:
+                      summary.write("    Ajouts  Retraits  Fichier\n")
+                      for line in changes.splitlines():
+                          summary.write("    " + line.expandtabs(8) + "\n")
+                      summary.write("\n")
+          PY

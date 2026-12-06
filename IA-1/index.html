@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N’oublions pas ! · Atelier IA 1</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#23303c;background:#f6f3eb;font:16px/1.5 system-ui,sans-serif}
+    header{background:#1b2b3a;color:#fff;padding:1.2rem max(1rem,calc((100vw - 1060px)/2))}
+    .titre{color:inherit;font:700 1.65rem Georgia,serif;text-decoration:none}
+    nav{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+    nav a{padding:.42rem .68rem;border-radius:.3rem;color:#fff;text-decoration:none}
+    nav a:hover,nav a[aria-current]{background:#e8d5a5;color:#182633}
+    main{max-width:1060px;margin:auto;padding:2rem 1rem}
+    h1{font:700 clamp(2rem,5vw,3rem) Georgia,serif}
+    .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1.3rem 0}
+    .cartes a{display:flex;align-items:end;min-height:110px;padding:1rem;border-radius:.55rem;background:#fff;color:#20384f;border:1px solid #d6cec1;text-decoration:none;font-weight:700}
+    .cartes a:hover{border-color:#20384f}
+    .groupes{display:flex;flex-wrap:wrap;gap:1rem}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="titre" href="#accueil">N’oublions pas !</a>
+    <nav aria-label="Rubriques"><a href="#accueil">Accueil</a><a href="#train-fantome">Train fantôme</a><a href="#trains">Les trains</a><a href="#justes">Les Justes</a><a href="#bleuet">Le Bleuet</a><a href="#enfants">Les enfants</a></nav>
+  </header>
+  <main>
+    <section id="accueil">
+      <h1>N’oublions pas !</h1>
+      <p>Atelier · Groupe IA 1</p>
+      <div class="cartes"><a href="#train-fantome">Train fantôme</a><a href="#trains">Les trains</a><a href="#justes">Les Justes</a><a href="#bleuet">Le Bleuet</a><a href="#enfants">Les enfants</a></div>
+    </section>
+    <section id="train-fantome" hidden>
+      <h1>Train fantôme</h1>
+      
+    </section>
+    <section id="trains" hidden>
+      <h1>Les trains</h1>
+      
+    </section>
+    <section id="justes" hidden>
+      <h1>Les Justes</h1>
+      
+    </section>
+    <section id="bleuet" hidden>
+      <h1>Le Bleuet</h1>
+      
+    </section>
+    <section id="enfants" hidden>
+      <h1>Les enfants</h1>
+      
+    </section>
+  </main>
+  <script>
+    const rubriques = Array.from(document.querySelectorAll('main section'));
+    function ouvrirRubrique() {
+      const cible = location.hash.slice(1);
+      const id = rubriques.some(section => section.id === cible) ? cible : 'accueil';
+      for (const section of rubriques) section.hidden = section.id !== id;
+      for (const lien of document.querySelectorAll('nav a')) {
+        if (lien.hash === '#' + id) lien.setAttribute('aria-current', 'location');
+        else lien.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('hashchange', ouvrirRubrique);
+    ouvrirRubrique();
+  </script>
+</body>
+</html>

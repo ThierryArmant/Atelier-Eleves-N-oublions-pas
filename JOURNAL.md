@@ -21,3 +21,10 @@ Vous travaillez à plusieurs sur le même fichier `index.html`. Les groupes tran
 
 ## Suivi des groupes
 
+
+## Carnets de création par groupe
+
+- [Carnet IA 1](carnets/IA-1.md)
+- [Carnet IA 2](carnets/IA-2.md)
+
+Chaque groupe complète son carnet après une séance et conserve ses captures dans le Drive de classe. Le journal partagé reste le point de coordination avant toute modification de la page commune.

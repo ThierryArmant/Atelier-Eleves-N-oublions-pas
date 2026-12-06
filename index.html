@@ -17,6 +17,11 @@
     .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1.3rem 0}
     .cartes a{display:flex;align-items:end;min-height:110px;padding:1rem;border-radius:.55rem;background:#fff;color:#20384f;border:1px solid #d6cec1;text-decoration:none;font-weight:700}
     .cartes a:hover{border-color:#20384f}
+    .avertissement{position:sticky;top:0;z-index:2;background:#fff2c9;border-bottom:1px solid #d5b761;padding:.65rem 1rem;color:#362a17}
+    .avertissement-contenu{max-width:1060px;margin:auto}
+    .avertissement p{margin:.2rem 0 .35rem}
+    .avertissement a{display:inline-block;padding:.28rem .65rem;background:#453214;color:white;border-radius:.3rem;font-weight:650;text-decoration:none}
+    .avertissement a:focus-visible{outline:2px solid #294d77;outline-offset:3px}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -25,6 +30,13 @@
     <a class="titre" href="#accueil">N’oublions pas !</a>
     <nav aria-label="Rubriques"><a href="#accueil">Accueil</a><a href="#train-fantome">Train fantôme</a><a href="#trains">Les trains</a><a href="#justes">Les Justes</a><a href="#bleuet">Le Bleuet</a><a href="#enfants">Les enfants</a></nav>
   </header>
+  <aside class="avertissement" aria-labelledby="titre-avertissement">
+    <div class="avertissement-contenu">
+      <strong id="titre-avertissement">Avertissement · Vous travaillez à plusieurs sur la même page</strong>
+      <p>Pour éviter d’écraser le travail d’un autre groupe, transmettez le journal à votre IA avant de modifier la page. Après l’enregistrement, ajoutez son message de passation pour le groupe suivant.</p>
+      <a href="https://github.com/ThierryArmant/Atelier-Eleves-N-oublions-pas/blob/main/JOURNAL.md">Ouvrir le journal partagé</a>
+    </div>
+  </aside>
   <main>
     <section id="accueil">
       <h1>N’oublions pas !</h1>

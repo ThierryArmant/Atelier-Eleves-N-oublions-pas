@@ -13,3 +13,10 @@ Lisez et complétez le [journal partagé](JOURNAL.md) avec votre IA à chaque s�
 > Voici le fichier HTML de l’atelier. Notre onglet est ___ et notre sujet est ___. Prépare le bloc HTML à insérer dans cet onglet à partir des informations que nous te donnons. Indique exactement où le coller. Conserve les onglets et le travail déjà saisi. Ajoute les références disponibles et signale les informations à vérifier.
 
 Travaillez uniquement dans le dépôt d’atelier. Toute demande d’accès au site officiel est à adresser à votre professeur. Le dépôt d’atelier est public. Déposez dans le Drive de classe les documents de travail dont la diffusion n’a pas été autorisée.
+
+## Suivre la création des groupes
+
+- [Carnet IA 1](carnets/IA-1.md)
+- [Carnet IA 2](carnets/IA-2.md)
+
+Chaque groupe complète son carnet après une séance et conserve ses captures dans le Drive de classe. Le journal partagé reste le point de coordination avant toute modification de la page commune.
